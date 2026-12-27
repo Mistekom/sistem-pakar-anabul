@@ -6,16 +6,25 @@
   <script>
     (function(){
       try {
-        if (localStorage.getItem('anabul_theme_v1') !== 'light') {
+        var isLight = localStorage.getItem('anabul_theme_v1') === 'light';
+        if (!isLight) {
           document.documentElement.classList.add('dark');
         }
+        window.__ANABUL_INIT_THEME_COLOR__ = isLight ? '#DFEBE2' : '#101410';
       } catch (_) {
         document.documentElement.classList.add('dark');
       }
     })();
   </script>
   <title>Anabul · Sistem Pakar Penyakit Kulit Kucing (Certainty Factor)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%231F1510%27/%3E%3Cellipse cx=%2714.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(-18 14.5 19)%27 fill=%27%23F0A85C%27/%3E%3Cellipse cx=%2721.2%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(-6 21.2 13.5)%27 fill=%27%23F0A85C%27/%3E%3Cellipse cx=%2728.8%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(6 28.8 13.5)%27 fill=%27%23F0A85C%27/%3E%3Cellipse cx=%2735.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(18 35.5 19)%27 fill=%27%23F0A85C%27/%3E%3Cpath d=%27M24 22C18.5 22 14.5 26.8 15 31.8C15.4 35.2 18.2 37 21 36.2C22.4 35.8 23.2 35.4 24 35.4C24.8 35.4 25.6 35.8 27 36.2C29.8 37 32.6 35.2 33 31.8C33.5 26.8 29.5 22 24 22Z%27 fill=%27%23F8F1E7%27/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#101410" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Anabul" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%23101410%27/%3E%3Cellipse cx=%2714.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(-18 14.5 19)%27 fill=%27%2382A668%27/%3E%3Cellipse cx=%2721.2%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(-6 21.2 13.5)%27 fill=%27%2382A668%27/%3E%3Cellipse cx=%2728.8%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(6 28.8 13.5)%27 fill=%27%2382A668%27/%3E%3Cellipse cx=%2735.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(18 35.5 19)%27 fill=%27%2382A668%27/%3E%3Cpath d=%27M24 22C18.5 22 14.5 26.8 15 31.8C15.4 35.2 18.2 37 21 36.2C22.4 35.8 23.2 35.4 24 35.4C24.8 35.4 25.6 35.8 27 36.2C29.8 37 32.6 35.2 33 31.8C33.5 26.8 29.5 22 24 22Z%27 fill=%27%23F8F1E7%27/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -23,28 +32,28 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
     :root {
-      --bg-main: #EBECE2;
-      --bg-header: rgba(235, 236, 226, 0.90);
-      --bg-surface: #F8F8F2;
-      --bg-subtle: #DDE0D1;
-      --bg-tint: #F0F1E8;
-      --bg-hover: #E3E6D8;
-      --bg-input: #FDFDF9;
-      --border-main: #C9CEB9;
-      --text-primary: #1E261B;
-      --text-secondary: #465341;
-      --text-muted: #687662;
-      --accent: #5A7D44;
-      --accent-soft: #E0EBD6;
-      --accent-text: #3F5C2D;
-      --card-shadow: 0 6px 22px rgba(30, 38, 27, 0.08);
-      --card-shadow-hover: 0 14px 30px rgba(30, 38, 27, 0.14);
-      --row-winner: #EAF1E2;
-      --logo-bg-start: #F8F8F2;
-      --logo-bg-end: #DCE1CE;
-      --logo-border: rgba(90, 125, 68, 0.46);
-      --logo-pad: #1E261B;
-      --logo-toe: #5A7D44;
+      --bg-main: #DFEBE2;
+      --bg-header: rgba(223, 235, 226, 0.92);
+      --bg-surface: #ECF4EE;
+      --bg-subtle: #D2E3D6;
+      --bg-tint: #E4EFE6;
+      --bg-hover: #C8DEC9;
+      --bg-input: #F2F8F3;
+      --border-main: #B6CEBC;
+      --text-primary: #1B2E22;
+      --text-secondary: #3A5443;
+      --text-muted: #567360;
+      --accent: #467856;
+      --accent-soft: #CFE4D5;
+      --accent-text: #2D5A3C;
+      --card-shadow: 0 6px 22px rgba(27, 46, 34, 0.07);
+      --card-shadow-hover: 0 14px 30px rgba(27, 46, 34, 0.13);
+      --row-winner: #DCECE0;
+      --logo-bg-start: #ECF4EE;
+      --logo-bg-end: #CDE0D2;
+      --logo-border: rgba(70, 120, 86, 0.45);
+      --logo-pad: #1B2E22;
+      --logo-toe: #467856;
     }
     html.dark {
       --bg-main: #101410;
@@ -96,6 +105,7 @@
     .theme-text { color: var(--text-primary); }
     .theme-text-sec { color: var(--text-secondary); }
     .theme-text-muted { color: var(--text-muted); }
+    .theme-accent-text { color: var(--accent-text); }
     .theme-border { border-color: var(--border-main); }
     .theme-subtle { background-color: var(--bg-subtle); border-color: var(--border-main); }
     .theme-tint { background-color: var(--bg-tint); border-color: var(--border-main); }
@@ -131,14 +141,14 @@
       position: absolute;
       top: 4px; bottom: 4px;
       border-radius: 0.65rem;
-      background: linear-gradient(135deg, #5A7D44, #769A5D);
+      background: linear-gradient(135deg, #467856, #5F9670);
       box-shadow: 0 4px 14px rgba(94, 128, 72, 0.34);
       transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 0;
     }
     .scenario-pill { transition: all 0.2s ease; cursor: pointer; }
     .scenario-pill.active {
-      background: linear-gradient(135deg, #5A7D44, #769A5D);
+      background: linear-gradient(135deg, #467856, #5F9670);
       color: #FFFFFF;
       border-color: transparent;
       box-shadow: 0 4px 12px rgba(94, 128, 72, 0.30);
@@ -243,8 +253,8 @@
   <!-- Splash Screen Intro -->
   <div id="splashScreen" role="status" aria-label="Memuat Anabul">
     <div class="relative flex flex-col items-center">
-      <div class="splash-ripple absolute top-0 w-20 h-20 rounded-3xl border-2 border-[#5E8048]/55 pointer-events-none"></div>
-      <div class="splash-glow absolute -top-6 w-36 h-36 rounded-full bg-[#5E8048]/30 blur-2xl pointer-events-none"></div>
+      <div class="splash-ripple absolute top-0 w-20 h-20 rounded-3xl border-2 border-[#467856]/55 pointer-events-none"></div>
+      <div class="splash-glow absolute -top-6 w-36 h-36 rounded-full bg-[#467856]/30 blur-2xl pointer-events-none"></div>
       <div class="splash-logo-wrap brand-logo-badge relative w-20 h-20 rounded-3xl flex items-center justify-center shadow-2xl">
         <svg viewBox="0 0 48 48" class="w-14 h-14 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
           <ellipse cx="14.2" cy="19.2" rx="3.4" ry="4.5" transform="rotate(-18 14.2 19.2)" class="brand-paw-toe"/>
@@ -257,7 +267,7 @@
       <div class="splash-text-wrap mt-6 flex flex-col items-center text-center">
         <div class="flex items-center gap-2.5">
           <span class="font-display font-extrabold text-2xl tracking-tight theme-text">Anabul</span>
-          <span class="whitespace-nowrap shrink-0 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md border border-[#5E8048]/50 bg-[#5E8048]/15 text-[#4D6B39] dark:text-[#82A668]">CF · FC</span>
+          <span class="whitespace-nowrap shrink-0 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md border border-[#467856]/50 bg-[#467856]/15 text-[#376245] dark:theme-accent-text">CF · FC</span>
         </div>
         <p class="mt-1.5 text-xs font-medium theme-text-muted">Menyiapkan mesin inferensi sistem pakar...</p>
         <div class="splash-bar-track mt-4 w-48 h-1.5 rounded-full overflow-hidden">
@@ -312,8 +322,8 @@
           </svg>
         </div>
         <div class="flex items-center gap-2 min-w-0">
-          <span class="font-display font-extrabold text-lg sm:text-[19px] tracking-tight theme-text group-hover:text-[#82A668] transition-colors truncate">Anabul</span>
-          <span class="hidden sm:inline-block whitespace-nowrap shrink-0 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md border border-[#82A668]/35 bg-[#82A668]/10 text-[#82A668]">CF · FC</span>
+          <span class="font-display font-extrabold text-lg sm:text-[19px] tracking-tight theme-text group-hover:theme-accent-text transition-colors truncate">Anabul</span>
+          <span class="hidden sm:inline-block whitespace-nowrap shrink-0 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md border border-[#82A668]/35 bg-[#82A668]/10 theme-accent-text">CF · FC</span>
         </div>
       </button>
 
@@ -336,20 +346,24 @@
 
       <!-- Right Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btnThemeToggle" class="p-2 rounded-lg theme-subtle border theme-text hover:border-[#5E8048] transition flex items-center justify-center" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema">
-          <i id="iconThemeSun" data-lucide="sun" class="w-4 h-4 text-[#82A668] hidden"></i>
-          <i id="iconThemeMoon" data-lucide="moon" class="w-4 h-4 text-[#5E8048]"></i>
+        <button id="btnThemeToggle" class="p-2 rounded-lg theme-subtle border theme-text hover:border-[#467856] transition flex items-center justify-center" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema">
+          <i id="iconThemeSun" data-lucide="sun" class="w-4 h-4 theme-accent-text hidden"></i>
+          <i id="iconThemeMoon" data-lucide="moon" class="w-4 h-4 text-[#467856]"></i>
         </button>
-        <button id="btnOpenGuide" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold theme-subtle border theme-text hover:border-[#5E8048] transition flex items-center gap-1.5" title="Cara Kerja Certainty Factor">
-          <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#5E8048]"></i>
+        <button id="btnOpenGuide" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold theme-subtle border theme-text hover:border-[#467856] transition flex items-center gap-1.5" title="Cara Kerja Certainty Factor">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 text-[#467856]"></i>
           <span class="hidden lg:inline whitespace-nowrap">Cara Kerja</span>
         </button>
-        <button id="btnExportExcel" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#5E8048] hover:bg-[#4D6B39] text-white transition flex items-center gap-1.5 shadow-sm" title="Unduh Laporan Diagnosa ke Excel (.xlsx)">
+        <button id="btnInstallPwa" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#467856] theme-accent-text hover:bg-[#467856]/15 transition items-center gap-1.5" title="Install Aplikasi Anabul ke HP / Desktop">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="whitespace-nowrap">Install App</span>
+        </button>
+        <button id="btnExportExcel" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#467856] hover:bg-[#376245] text-white transition flex items-center gap-1.5 shadow-sm" title="Unduh Laporan Diagnosa ke Excel (.xlsx)">
           <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline whitespace-nowrap">Export Excel</span>
         </button>
-        <button id="btnOpenSettings" class="p-2 rounded-lg theme-subtle border theme-text hover:border-[#5E8048] transition flex items-center justify-center" title="Pengaturan" aria-label="Pengaturan">
-          <i data-lucide="settings" class="w-4 h-4 text-[#5E8048]"></i>
+        <button id="btnOpenSettings" class="p-2 rounded-lg theme-subtle border theme-text hover:border-[#467856] transition flex items-center justify-center" title="Pengaturan" aria-label="Pengaturan">
+          <i data-lucide="settings" class="w-4 h-4 text-[#467856]"></i>
         </button>
         <button id="btnMobileMenu" class="md:hidden p-2 rounded-lg theme-subtle border theme-text" aria-label="Menu Navigasi">
           <i data-lucide="menu" class="w-4 h-4"></i>
@@ -359,7 +373,7 @@
 
     <!-- Mobile Nav Drawer -->
     <div id="mobileNav" class="hidden md:hidden border-t theme-border px-4 py-2.5 grid grid-cols-2 gap-2 theme-header">
-      <button data-tab="konsultasi" class="nav-btn active whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-[#5E8048] text-white flex items-center justify-center gap-1.5">
+      <button data-tab="konsultasi" class="nav-btn active whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-[#467856] text-white flex items-center justify-center gap-1.5">
         <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i> Konsultasi
       </button>
       <button data-tab="hasil" class="nav-btn whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold theme-subtle border theme-text flex items-center justify-center gap-1.5">
@@ -381,7 +395,7 @@
       <div class="absolute inset-0 bg-gradient-to-r from-[#121611]/95 via-[#181E16]/82 to-[#181E16]/45"></div>
       <div class="relative z-10 w-full p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div class="max-w-2xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5E8048]/20 border border-[#82A668]/40 text-[#C8DFB4] text-[11px] font-semibold">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#467856]/20 border border-[#82A668]/40 text-[#C8DFB4] text-[11px] font-semibold">
             <span class="w-1.5 h-1.5 rounded-full bg-[#C8DFB4] animate-pulse"></span>
             <span class="whitespace-nowrap">Sistem Pakar · Forward Chaining &amp; Certainty Factor</span>
           </div>
@@ -392,7 +406,7 @@
             Skrining klinis cepat untuk 5 penyakit kulit umum kucing berbasis aturan pakar dan tingkat keyakinan gejala (<em>Certainty Factor</em>) yang transparan.
           </p>
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button id="btnHeroStart" type="button" class="whitespace-nowrap px-4 py-2 rounded-xl bg-[#5E8048] hover:bg-[#4D6B39] text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
+            <button id="btnHeroStart" type="button" class="whitespace-nowrap px-4 py-2 rounded-xl bg-[#467856] hover:bg-[#376245] text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
               <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i> Mulai Konsultasi
             </button>
             <button id="btnHeroResult" type="button" class="whitespace-nowrap px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-xs transition flex items-center gap-1.5">
@@ -408,13 +422,13 @@
         <div class="w-full lg:w-72 rounded-2xl bg-[#161C15]/80 backdrop-blur-md border border-[#82A668]/35 p-4 text-white space-y-2.5 shrink-0">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10px] font-bold uppercase tracking-wider text-[#C8D0C0]">Indikasi Utama</span>
-            <span id="heroBadge" class="whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#5E8048] to-[#82A668] text-[10px] font-extrabold text-white">CF TERTINGGI</span>
+            <span id="heroBadge" class="whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#467856] to-[#82A668] text-[10px] font-extrabold text-white">CF TERTINGGI</span>
           </div>
           <div id="heroDiagName" class="font-display font-extrabold text-base leading-snug text-white">-</div>
           <div class="flex items-end justify-between pt-1">
             <div>
               <div class="text-[10px] text-[#9BA894]">Tingkat Keyakinan (CF)</div>
-              <div id="heroDiagPct" class="tabular-nums text-2xl font-extrabold text-[#82A668]">0.0%</div>
+              <div id="heroDiagPct" class="tabular-nums text-2xl font-extrabold theme-accent-text">0.0%</div>
             </div>
             <div class="text-right">
               <div class="text-[10px] text-[#9BA894]">Gejala Cocok</div>
@@ -422,7 +436,7 @@
             </div>
           </div>
           <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
-            <div id="heroDiagBar" class="h-full rounded-full bg-gradient-to-r from-[#5E8048] to-[#C8DFB4] transition-all duration-700" style="width:0%"></div>
+            <div id="heroDiagBar" class="h-full rounded-full bg-gradient-to-r from-[#467856] to-[#C8DFB4] transition-all duration-700" style="width:0%"></div>
           </div>
         </div>
       </div>
@@ -433,7 +447,7 @@
       <!-- Quick Demo Presets -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-xs font-semibold theme-text-sec">
-          <i data-lucide="zap" class="w-3.5 h-3.5 text-[#82A668]"></i>
+          <i data-lucide="zap" class="w-3.5 h-3.5 theme-accent-text"></i>
           <span>Simulasi Kasus Cepat:</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -460,19 +474,19 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
               <div>
                 <label for="inputOwnerName" class="block font-semibold theme-text-sec mb-1">Nama Pemilik</label>
-                <input id="inputOwnerName" type="text" value="Nazri" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#5E8048]" placeholder="Nama pemilik" />
+                <input id="inputOwnerName" type="text" value="Nazri" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#467856]" placeholder="Nama pemilik" />
               </div>
               <div>
                 <label for="inputCatName" class="block font-semibold theme-text-sec mb-1">Nama Kucing</label>
-                <input id="inputCatName" type="text" value="Mochi" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#5E8048]" placeholder="Nama kucing" />
+                <input id="inputCatName" type="text" value="Mochi" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#467856]" placeholder="Nama kucing" />
               </div>
               <div>
                 <label for="inputCatAge" class="block font-semibold theme-text-sec mb-1">Umur Kucing (Tahun)</label>
-                <input id="inputCatAge" type="number" min="0" max="25" step="0.5" value="2" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#5E8048]" />
+                <input id="inputCatAge" type="number" min="0" max="25" step="0.5" value="2" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#467856]" />
               </div>
               <div>
                 <label for="inputCatGender" class="block font-semibold theme-text-sec mb-1">Jenis Kelamin Kucing</label>
-                <select id="inputCatGender" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#5E8048]">
+                <select id="inputCatGender" class="w-full px-3 py-2 rounded-xl border theme-input focus:outline-none focus:ring-2 focus:ring-[#467856]">
                   <option value="Betina" selected>Betina</option>
                   <option value="Jantan">Jantan</option>
                 </select>
@@ -487,7 +501,7 @@
                 <h2 class="text-sm font-bold theme-text">2. Pilih Gejala &amp; Tingkat Keparahan (CF User)</h2>
                 <p class="text-xs theme-text-muted mt-0.5">Centang gejala yang terlihat pada kulit kucing lalu pilih intensitasnya (1 = Sangat Rendah s.d. 5 = Sangat Tinggi).</p>
               </div>
-              <span id="selectedCountBadge" class="whitespace-nowrap shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#769A5D]/15 text-[#5E8048] border border-[#5E8048]/25">0 Gejala</span>
+              <span id="selectedCountBadge" class="whitespace-nowrap shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#769A5D]/15 text-[#467856] border border-[#467856]/25">0 Gejala</span>
             </div>
             <div id="symptomList" class="space-y-3"></div>
           </div>
@@ -496,7 +510,7 @@
         <!-- Right col: Live Summary Sidebar -->
         <div class="coffee-card p-5 space-y-4 lg:sticky lg:top-20">
           <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-[#5E8048] text-white flex items-center justify-center shadow-sm">
+            <div class="w-8 h-8 rounded-lg bg-[#467856] text-white flex items-center justify-center shadow-sm">
               <i data-lucide="clipboard-list" class="w-4 h-4"></i>
             </div>
             <div>
@@ -521,7 +535,7 @@
             <div id="sumSymptoms" class="space-y-1.5 max-h-64 overflow-y-auto pr-1 text-xs"></div>
           </div>
 
-          <button id="btnRunDiagnosis" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#5E8048] to-[#82A668] hover:opacity-95 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+          <button id="btnRunDiagnosis" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#467856] to-[#82A668] hover:opacity-95 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
             <i data-lucide="sparkles" class="w-4 h-4"></i> Proses Diagnosa Sekarang
           </button>
 
@@ -539,12 +553,12 @@
         <!-- Bento 1: Primary Diagnosis + Radial Gauge -->
         <div class="coffee-card coffee-card-hover p-5 lg:col-span-5 flex items-center justify-between gap-4">
           <div class="min-w-0 space-y-2">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#769A5D]/15 text-[#82A668] border border-[#82A668]/30 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#769A5D]/15 theme-accent-text border border-[#82A668]/30 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
               <i data-lucide="shield-alert" class="w-3 h-3"></i> Diagnosa Utama
             </div>
             <h2 id="bentoDiagName" class="font-display font-extrabold text-lg sm:text-xl theme-text leading-snug truncate">-</h2>
             <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span id="bentoDiagCode" class="tabular-nums font-bold px-2 py-0.5 rounded-md bg-[#82A668]/15 text-[#82A668]">P01</span>
+              <span id="bentoDiagCode" class="tabular-nums font-bold px-2 py-0.5 rounded-md bg-[#82A668]/15 theme-accent-text">P01</span>
               <span id="bentoDiagLevel" class="theme-text-muted">Keyakinan Tinggi</span>
             </div>
           </div>
@@ -568,11 +582,11 @@
               <div class="mt-1 flex items-baseline gap-2">
                 <span id="bentoSymCount" class="tabular-nums text-2xl font-extrabold theme-text">0</span>
                 <span class="text-xs theme-text-muted">Gejala ·</span>
-                <span id="bentoRuleCount" class="tabular-nums text-2xl font-extrabold text-[#82A668]">0</span>
+                <span id="bentoRuleCount" class="tabular-nums text-2xl font-extrabold theme-accent-text">0</span>
                 <span class="text-xs theme-text-muted">Rule Aktif</span>
               </div>
             </div>
-            <div class="w-9 h-9 rounded-xl theme-subtle flex items-center justify-center text-[#82A668] shrink-0">
+            <div class="w-9 h-9 rounded-xl theme-subtle flex items-center justify-center theme-accent-text shrink-0">
               <i data-lucide="git-branch" class="w-4 h-4"></i>
             </div>
           </div>
@@ -606,7 +620,7 @@
               <h3 class="text-sm font-bold theme-text">Probabilitas Keyakinan Penyakit (Certainty Factor)</h3>
               <p class="text-xs theme-text-muted mt-0.5">Nilai mendekati 100% menunjukkan kecocokan gejala paling kuat terhadap profil penyakit.</p>
             </div>
-            <span class="whitespace-nowrap shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#769A5D]/15 text-[#5E8048] border border-[#5E8048]/25">Skor CF (%)</span>
+            <span class="whitespace-nowrap shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#769A5D]/15 text-[#467856] border border-[#467856]/25">Skor CF (%)</span>
           </div>
           <div id="cfBarChart" class="w-full pt-1"></div>
         </div>
@@ -614,7 +628,7 @@
         <div class="coffee-card p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-lg bg-[#5E8048] text-white flex items-center justify-center shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-[#467856] text-white flex items-center justify-center shadow-sm">
                 <i data-lucide="heart-pulse" class="w-4 h-4"></i>
               </div>
               <h3 class="text-sm font-bold theme-text">Penjelasan &amp; Saran Awal</h3>
@@ -622,7 +636,7 @@
             <div id="diagnosisAdviceBox" class="text-xs sm:text-sm theme-text-sec leading-relaxed space-y-3"></div>
           </div>
           <div class="pt-3 border-t theme-border text-[11px] theme-text-muted flex items-start gap-2">
-            <i data-lucide="info" class="w-4 h-4 text-[#5E8048] shrink-0 mt-0.5"></i>
+            <i data-lucide="info" class="w-4 h-4 text-[#467856] shrink-0 mt-0.5"></i>
             <span>Hasil ini merupakan skrining awal berbasis sistem pakar, bukan pengganti pemeriksaan fisik dan mikroskopis dokter hewan.</span>
           </div>
         </div>
@@ -636,8 +650,8 @@
           <h2 class="text-base font-bold theme-text">Transparansi Inferensi Forward Chaining &amp; Certainty Factor</h2>
           <p class="text-xs theme-text-muted mt-0.5">Setiap perkalian bobot <code>CF_gejala = CF_pakar × CF_user</code> dan kombinasi sekuensial <code>CF_combine = CF1 + CF2 × (1 − CF1)</code> ditampilkan lengkap.</p>
         </div>
-        <button id="btnGoKonsultasiFromCF" type="button" class="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl theme-subtle border theme-text hover:border-[#5E8048] text-xs font-semibold transition flex items-center gap-1.5">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#5E8048]"></i> Ubah Gejala
+        <button id="btnGoKonsultasiFromCF" type="button" class="whitespace-nowrap shrink-0 px-3.5 py-2 rounded-xl theme-subtle border theme-text hover:border-[#467856] text-xs font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#467856]"></i> Ubah Gejala
         </button>
       </div>
       <div id="cfStepsContainer" class="space-y-5"></div>
@@ -674,7 +688,7 @@
             <h2 class="text-base font-bold theme-text">Matriks Aturan Pakar (MB, MD, &amp; CF Pakar)</h2>
             <p class="text-xs theme-text-muted mt-0.5">Nilai <code>CF_pakar = MB − MD</code> digunakan sebagai bobot kepastian pakar pada setiap rule Forward Chaining.</p>
           </div>
-          <span class="whitespace-nowrap shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#769A5D]/15 text-[#5E8048] border border-[#5E8048]/25">10 Gejala · 24 Rule</span>
+          <span class="whitespace-nowrap shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#769A5D]/15 text-[#467856] border border-[#467856]/25">10 Gejala · 24 Rule</span>
         </div>
         <div class="table-scroll">
           <table class="w-full text-left text-xs sm:text-sm">
@@ -698,7 +712,7 @@
   <footer class="relative z-10 border-t theme-border theme-header mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs theme-text-muted">
       <span><strong class="theme-text">Anabul</strong> · Sistem Pakar Identifikasi Penyakit Kulit Kucing</span>
-      <button id="btnFooterAbout" class="text-[#5E8048] hover:underline font-semibold">Metodologi CF &amp; Panduan</button>
+      <button id="btnFooterAbout" class="text-[#467856] hover:underline font-semibold">Metodologi CF &amp; Panduan</button>
     </div>
   </footer>
 
@@ -728,7 +742,7 @@
         </ol>
       </div>
       <div class="px-6 py-3 theme-tint border-t flex justify-end">
-        <button id="btnOkGuide" class="px-4 py-2 rounded-xl bg-[#5E8048] hover:bg-[#4D6B39] text-white text-xs font-bold transition">Mengerti, Tutup</button>
+        <button id="btnOkGuide" class="px-4 py-2 rounded-xl bg-[#467856] hover:bg-[#376245] text-white text-xs font-bold transition">Mengerti, Tutup</button>
       </div>
     </div>
   </div>
@@ -739,7 +753,7 @@
       <div>
         <div class="px-5 py-4 border-b theme-border flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <i data-lucide="settings" class="w-4 h-4 text-[#5E8048]"></i>
+            <i data-lucide="settings" class="w-4 h-4 text-[#467856]"></i>
             <h3 class="text-sm font-bold theme-text">Pengaturan Aplikasi</h3>
           </div>
           <button id="btnCloseSettings" class="p-1.5 rounded-lg theme-subtle theme-text-muted hover:theme-text" aria-label="Tutup Pengaturan">
@@ -750,12 +764,12 @@
           <div class="space-y-2">
             <div class="font-bold theme-text uppercase tracking-wider text-[11px]">Tema Tampilan</div>
             <div class="grid grid-cols-2 gap-2.5">
-              <button id="btnSetDark" type="button" class="p-3 rounded-xl border theme-border theme-tint hover:border-[#5E8048] text-left space-y-1 transition">
-                <div class="flex items-center gap-1.5 font-bold theme-text"><i data-lucide="moon" class="w-3.5 h-3.5 text-[#82A668]"></i> Forest Moss</div>
+              <button id="btnSetDark" type="button" class="p-3 rounded-xl border theme-border theme-tint hover:border-[#467856] text-left space-y-1 transition">
+                <div class="flex items-center gap-1.5 font-bold theme-text"><i data-lucide="moon" class="w-3.5 h-3.5 theme-accent-text"></i> Forest Moss</div>
                 <div class="text-[11px] theme-text-muted">Hijau hutan hangat &amp; tenang</div>
               </button>
-              <button id="btnSetLight" type="button" class="p-3 rounded-xl border theme-border theme-tint hover:border-[#5E8048] text-left space-y-1 transition">
-                <div class="flex items-center gap-1.5 font-bold theme-text"><i data-lucide="sun" class="w-3.5 h-3.5 text-[#5E8048]"></i> Warm Sage</div>
+              <button id="btnSetLight" type="button" class="p-3 rounded-xl border theme-border theme-tint hover:border-[#467856] text-left space-y-1 transition">
+                <div class="flex items-center gap-1.5 font-bold theme-text"><i data-lucide="sun" class="w-3.5 h-3.5 text-[#467856]"></i> Warm Sage</div>
                 <div class="text-[11px] theme-text-muted">Krem sage lembut &amp; alami</div>
               </button>
             </div>
@@ -763,24 +777,24 @@
 
           <div class="space-y-2">
             <div class="font-bold theme-text uppercase tracking-wider text-[11px]">Efek Latar Ambient</div>
-            <button id="btnToggleAmbient" type="button" class="w-full p-3 rounded-xl border theme-border theme-tint hover:border-[#5E8048] flex items-center justify-between transition">
+            <button id="btnToggleAmbient" type="button" class="w-full p-3 rounded-xl border theme-border theme-tint hover:border-[#467856] flex items-center justify-between transition">
               <div class="text-left">
-                <div class="font-bold theme-text flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#82A668]"></i> Animasi Ikon Latar</div>
+                <div class="font-bold theme-text flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 theme-accent-text"></i> Animasi Ikon Latar</div>
                 <div class="text-[11px] theme-text-muted">Ikon jejak kucing mengambang halus</div>
               </div>
-              <span id="ambientStatusBadge" class="whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 text-[#82A668] border border-[#769A5D]/35">Aktif</span>
+              <span id="ambientStatusBadge" class="whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 theme-accent-text border border-[#769A5D]/35">Aktif</span>
             </button>
           </div>
 
           <div class="space-y-2">
             <div class="font-bold theme-text uppercase tracking-wider text-[11px]">Animasi Pembuka (Splash)</div>
             <div class="flex gap-2">
-              <button id="btnToggleSplash" type="button" class="flex-1 p-2.5 rounded-xl border theme-border theme-tint hover:border-[#5E8048] flex items-center justify-between transition">
+              <button id="btnToggleSplash" type="button" class="flex-1 p-2.5 rounded-xl border theme-border theme-tint hover:border-[#467856] flex items-center justify-between transition">
                 <span class="font-bold theme-text text-xs">Splash Awal</span>
-                <span id="splashStatusBadge" class="whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 text-[#82A668] border border-[#769A5D]/35">Aktif</span>
+                <span id="splashStatusBadge" class="whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 theme-accent-text border border-[#769A5D]/35">Aktif</span>
               </button>
-              <button id="btnReplaySplash" type="button" class="whitespace-nowrap shrink-0 px-3 py-2.5 rounded-xl border theme-border theme-tint hover:border-[#5E8048] theme-text text-xs font-semibold flex items-center gap-1.5 transition">
-                <i data-lucide="play" class="w-3.5 h-3.5 text-[#82A668]"></i> Putar
+              <button id="btnReplaySplash" type="button" class="whitespace-nowrap shrink-0 px-3 py-2.5 rounded-xl border theme-border theme-tint hover:border-[#467856] theme-text text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="play" class="w-3.5 h-3.5 theme-accent-text"></i> Putar
               </button>
             </div>
           </div>
@@ -788,7 +802,7 @@
       </div>
       <div class="px-5 py-3.5 border-t theme-border theme-tint text-[11px] theme-text-muted flex items-center justify-between">
         <span>Anabul Expert Engine v1.0</span>
-        <span class="text-[#82A668] font-semibold">PWA Ready</span>
+        <span class="theme-accent-text font-semibold">PWA Ready</span>
       </div>
     </div>
   </div>
@@ -934,7 +948,7 @@
       const el = document.createElement('div');
       const tone = type === 'error'
         ? 'bg-rose-600 text-white'
-        : (type === 'info' ? 'bg-[#1F2B1C] text-[#C8DFB4] border border-[#82A668]/40' : 'bg-[#5E8048] text-white');
+        : (type === 'info' ? 'bg-[#1F2B1C] text-[#C8DFB4] border border-[#82A668]/40' : 'bg-[#467856] text-white');
       el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl transition-all duration-300 ${tone}`;
       el.textContent = msg;
       box.appendChild(el);
@@ -1003,15 +1017,15 @@
         const checked = curLevel > 0;
         const pills = SEVERITY_LEVELS.map(sev => {
           const active = curLevel === sev.level;
-          return `<button type="button" data-sym="${sym.id}" data-lvl="${sev.level}" class="sev-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${active ? 'bg-[#5E8048] text-white border-[#5E8048] shadow-xs' : 'theme-subtle theme-text-sec hover:border-[#5E8048]'}">${sev.level} · ${sev.label} (${sev.cf})</button>`;
+          return `<button type="button" data-sym="${sym.id}" data-lvl="${sev.level}" class="sev-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${active ? 'bg-[#467856] text-white border-[#467856] shadow-xs' : 'theme-subtle theme-text-sec hover:border-[#467856]'}">${sev.level} · ${sev.label} (${sev.cf})</button>`;
         }).join('');
         return `
-          <div class="p-3.5 rounded-xl border transition ${checked ? 'border-[#5E8048] bg-[#5E8048]/5' : 'theme-border theme-tint'}">
+          <div class="p-3.5 rounded-xl border transition ${checked ? 'border-[#467856] bg-[#467856]/5' : 'theme-border theme-tint'}">
             <label class="flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" data-sym-check="${sym.id}" class="mt-0.5 w-4 h-4 accent-[#5E8048] rounded cursor-pointer" ${checked ? 'checked' : ''} />
+              <input type="checkbox" data-sym-check="${sym.id}" class="mt-0.5 w-4 h-4 accent-[#467856] rounded cursor-pointer" ${checked ? 'checked' : ''} />
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded theme-subtle text-[#82A668]">${sym.id}</span>
+                  <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded theme-subtle theme-accent-text">${sym.id}</span>
                   <span class="font-bold text-xs sm:text-sm theme-text">${escapeHtml(sym.name)}</span>
                 </div>
                 <p class="text-[11px] theme-text-muted mt-0.5">${escapeHtml(sym.desc)}</p>
@@ -1058,8 +1072,8 @@
       } else {
         sumBox.innerHTML = inf.userFacts.map(f => `
           <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg theme-tint border">
-            <span class="theme-text font-medium truncate"><strong class="font-mono text-[#82A668]">${f.id}</strong> ${escapeHtml(f.name)}</span>
-            <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold text-[#82A668]">${f.cfUser.toFixed(1)}</span>
+            <span class="theme-text font-medium truncate"><strong class="font-mono theme-accent-text">${f.id}</strong> ${escapeHtml(f.name)}</span>
+            <span class="whitespace-nowrap shrink-0 font-mono text-[10px] font-bold theme-accent-text">${f.cfUser.toFixed(1)}</span>
           </div>`).join('');
       }
 
@@ -1095,10 +1109,10 @@
       podium.innerHTML = top3.map((d, idx) => {
         const isFirst = idx === 1;
         const h = Math.max(18, Math.round((d.pct / 100) * 52));
-        const bg = isFirst ? 'background: linear-gradient(180deg, #C8DFB4, #5E8048);' : (isDark ? 'background:#4D6443;' : 'background:#7F9376;');
+        const bg = isFirst ? 'background: linear-gradient(180deg, #C8DFB4, #467856);' : (isDark ? 'background:#4D6443;' : 'background:#7F9376;');
         return `<div class="flex flex-col items-center justify-end gap-1">
           <div class="w-7 rounded-t-md transition-all duration-700" style="height:${h}px; ${bg}"></div>
-          <span class="font-mono text-[10px] font-bold ${isFirst ? 'text-[#82A668]' : 'theme-text-muted'}">${d.id}</span>
+          <span class="font-mono text-[10px] font-bold ${isFirst ? 'theme-accent-text' : 'theme-text-muted'}">${d.id}</span>
         </div>`;
       }).join('');
 
@@ -1108,16 +1122,16 @@
         const isWin = i === 0 && d.cfFinal > 0;
         const w = Math.max(2, Math.min(100, d.pct));
         const barStyle = isWin
-          ? 'background: linear-gradient(90deg, #5E8048 0%, #82A668 55%, #A9C78F 100%);'
+          ? 'background: linear-gradient(90deg, #467856 0%, #82A668 55%, #A9C78F 100%);'
           : (isDark ? 'background: #455B3C;' : 'background: #3B4F33;');
         return `
           <div>
             <div class="flex items-center justify-between gap-2 text-xs mb-1">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-md text-[10px] font-bold font-mono shrink-0 ${isWin ? 'bg-[#82A668]/20 text-[#82A668] border border-[#82A668]/40' : 'theme-subtle theme-text-muted'}">#${i + 1}</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-md text-[10px] font-bold font-mono shrink-0 ${isWin ? 'bg-[#82A668]/20 theme-accent-text border border-[#82A668]/40' : 'theme-subtle theme-text-muted'}">#${i + 1}</span>
                 <span class="font-semibold theme-text truncate">${d.id} · ${escapeHtml(d.name)}</span>
               </div>
-              <span class="font-mono font-bold text-xs shrink-0 ${isWin ? 'text-[#82A668]' : 'theme-text-sec'}">${d.pct.toFixed(2)}%</span>
+              <span class="font-mono font-bold text-xs shrink-0 ${isWin ? 'theme-accent-text' : 'theme-text-sec'}">${d.pct.toFixed(2)}%</span>
             </div>
             <div class="w-full h-3.5 rounded-full theme-subtle overflow-hidden">
               <div class="h-full rounded-full transition-all duration-700" style="width:${w.toFixed(1)}%; ${barStyle}"></div>
@@ -1134,7 +1148,7 @@
         adviceBox.innerHTML = `<p>Silakan pilih minimal 1 gejala di tab <strong>Konsultasi</strong> untuk melihat hasil diagnosa dan saran penanganan.</p>`;
       } else {
         adviceBox.innerHTML = `
-          <p>Berdasarkan <strong>${inf.userFacts.length} gejala</strong> pada <strong>${escapeHtml(cat)}</strong>, indikasi terkuat adalah <strong class="text-[#82A668]">${escapeHtml(top.name)}</strong> dengan tingkat keyakinan <strong>${top.pct.toFixed(2)}%</strong> (${top.matchedCount} dari ${top.totalRules} gejala kunci cocok).</p>
+          <p>Berdasarkan <strong>${inf.userFacts.length} gejala</strong> pada <strong>${escapeHtml(cat)}</strong>, indikasi terkuat adalah <strong class="theme-accent-text">${escapeHtml(top.name)}</strong> dengan tingkat keyakinan <strong>${top.pct.toFixed(2)}%</strong> (${top.matchedCount} dari ${top.totalRules} gejala kunci cocok).</p>
           <p class="text-xs theme-text-muted">${escapeHtml(top.summary)}</p>
           <div class="space-y-1.5 pt-1">
             <div class="text-[11px] font-bold uppercase tracking-wider theme-text">Langkah Penanganan Awal:</div>
@@ -1156,22 +1170,22 @@
       box.innerHTML = inf.ranked.filter(d => d.matchedCount > 0).map((d, idx) => {
         const rows = d.matchedSteps.map((st, sIdx) => `
           <tr>
-            <td class="py-2 px-3 font-mono font-bold text-[#82A668]">${st.g}</td>
+            <td class="py-2 px-3 font-mono font-bold theme-accent-text">${st.g}</td>
             <td class="py-2 px-3 theme-text">${escapeHtml(st.symptomName)}</td>
             <td class="py-2 px-3 text-right">${st.cfPakar.toFixed(2)}</td>
             <td class="py-2 px-3 text-right">${st.cfUser.toFixed(2)}</td>
             <td class="py-2 px-3 text-right font-semibold theme-text">${st.cfGejala.toFixed(4)}</td>
             <td class="py-2 px-3 text-xs theme-text-muted">${sIdx === 0 ? 'Inisialisasi' : `${st.prevCF.toFixed(4)} + ${st.cfGejala.toFixed(4)} × (1 − ${st.prevCF.toFixed(4)})`}</td>
-            <td class="py-2 px-3 text-right font-bold text-[#82A668]">${st.afterCF.toFixed(4)}</td>
+            <td class="py-2 px-3 text-right font-bold theme-accent-text">${st.afterCF.toFixed(4)}</td>
           </tr>`).join('');
         return `
           <div class="coffee-card p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${idx === 0 ? 'bg-[#5E8048] text-white' : 'theme-subtle theme-text-sec'}">#${idx + 1} · ${d.id}</span>
+                <span class="whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${idx === 0 ? 'bg-[#467856] text-white' : 'theme-subtle theme-text-sec'}">#${idx + 1} · ${d.id}</span>
                 <h3 class="text-sm font-bold theme-text">${escapeHtml(d.name)}</h3>
               </div>
-              <span class="whitespace-nowrap shrink-0 font-mono text-xs font-extrabold px-3 py-1 rounded-full bg-[#769A5D]/15 text-[#82A668] border border-[#82A668]/30">CF Akhir: ${d.cfFinal.toFixed(4)} (${d.pct.toFixed(2)}%)</span>
+              <span class="whitespace-nowrap shrink-0 font-mono text-xs font-extrabold px-3 py-1 rounded-full bg-[#769A5D]/15 theme-accent-text border border-[#82A668]/30">CF Akhir: ${d.cfFinal.toFixed(4)} (${d.pct.toFixed(2)}%)</span>
             </div>
             <div class="table-scroll">
               <table class="w-full text-left text-xs tabular-nums">
@@ -1197,7 +1211,7 @@
       const dBody = document.getElementById('kbDiseaseBody');
       dBody.innerHTML = DISEASES.map(d => `
         <tr>
-          <td class="py-2.5 px-3 font-mono font-bold text-[#82A668]">${d.id}</td>
+          <td class="py-2.5 px-3 font-mono font-bold theme-accent-text">${d.id}</td>
           <td class="py-2.5 px-3 font-semibold theme-text">${escapeHtml(d.name)}</td>
           <td class="py-2.5 px-3 text-xs theme-text-sec">${escapeHtml(d.summary)}</td>
           <td class="py-2.5 px-3 font-mono text-xs theme-text-muted">${d.rules.map(r => r.g).join(', ')}</td>
@@ -1210,11 +1224,11 @@
         return `
           <tr>
             <td class="py-2 px-3 font-semibold theme-text">${d.id} · ${escapeHtml(d.name)}</td>
-            <td class="py-2 px-3 font-mono font-bold text-[#82A668]">${r.g}</td>
+            <td class="py-2 px-3 font-mono font-bold theme-accent-text">${r.g}</td>
             <td class="py-2 px-3 theme-text-sec">${sym ? escapeHtml(sym.name) : r.g}</td>
             <td class="py-2 px-3 text-right">${r.mb.toFixed(2)}</td>
             <td class="py-2 px-3 text-right">${r.md.toFixed(2)}</td>
-            <td class="py-2 px-3 text-right font-bold text-[#82A668]">${cf}</td>
+            <td class="py-2 px-3 text-right font-bold theme-accent-text">${cf}</td>
           </tr>`;
       })).join('');
     }
@@ -1240,7 +1254,7 @@
         btn.classList.toggle('active', isAct);
         if (btn.closest('#mobileNav')) {
           btn.className = isAct
-            ? 'nav-btn active whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-[#5E8048] text-white flex items-center justify-center gap-1.5'
+            ? 'nav-btn active whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-[#467856] text-white flex items-center justify-center gap-1.5'
             : 'nav-btn whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold theme-subtle border theme-text flex items-center justify-center gap-1.5';
         }
       });
@@ -1261,13 +1275,15 @@
     function applyTheme(dark, notify = false) {
       isDark = dark;
       document.documentElement.classList.toggle('dark', isDark);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#101410' : '#DFEBE2');
       const sun = document.getElementById('iconThemeSun');
       const moon = document.getElementById('iconThemeMoon');
       if (sun) sun.classList.toggle('hidden', !isDark);
       if (moon) moon.classList.toggle('hidden', isDark);
       try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
       renderAll();
-      if (notify) showToast(isDark ? 'Tema Forest Moss aktif.' : 'Tema Warm Sage aktif.');
+      if (notify) showToast(isDark ? 'Tema Forest Moss aktif.' : 'Tema Soft Sage aktif.');
     }
 
     // ==================== EXPORT EXCEL (.XLSX) TEMA COKELAT KOPI ====================
@@ -1431,7 +1447,7 @@
       switchTab('hasil');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (typeof window.confetti === 'function') {
-        confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 }, colors: ['#5E8048', '#82A668', '#C8DFB4'] });
+        confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 }, colors: ['#467856', '#82A668', '#C8DFB4'] });
       }
       showToast(`Diagnosa selesai: ${inf.ranked[0].name} (${inf.ranked[0].pct.toFixed(1)}%)`);
     });
@@ -1462,7 +1478,7 @@
       const b = document.getElementById('ambientStatusBadge');
       b.textContent = on ? 'Aktif' : 'Nonaktif';
       b.className = on
-        ? 'whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 text-[#82A668] border border-[#769A5D]/35'
+        ? 'whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 theme-accent-text border border-[#769A5D]/35'
         : 'whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full theme-subtle theme-text-muted border theme-border';
       try { localStorage.setItem(AMB_KEY, on ? '1' : '0'); } catch (_) {}
     }
@@ -1492,7 +1508,7 @@
       const b = document.getElementById('splashStatusBadge');
       b.textContent = splOn ? 'Aktif' : 'Nonaktif';
       b.className = splOn
-        ? 'whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 text-[#82A668] border border-[#769A5D]/35'
+        ? 'whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#769A5D]/15 theme-accent-text border border-[#769A5D]/35'
         : 'whitespace-nowrap shrink-0 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full theme-subtle theme-text-muted border theme-border';
     }
     updateSplBadge();
@@ -1517,5 +1533,42 @@
     window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); updateSlidingPill(); });
     window.addEventListener('resize', updateSlidingPill);
   </script>
+
+<script>
+(function() {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
+    });
+  }
+  var deferredPrompt = null;
+  var btnInstall = document.getElementById('btnInstallPwa');
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (btnInstall) {
+      btnInstall.classList.remove('hidden');
+      btnInstall.classList.add('flex');
+    }
+  });
+  if (btnInstall) {
+    btnInstall.addEventListener('click', async function() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (_) {}
+      deferredPrompt = null;
+      btnInstall.classList.add('hidden');
+      btnInstall.classList.remove('flex');
+    });
+  }
+  window.addEventListener('appinstalled', function() {
+    deferredPrompt = null;
+    if (btnInstall) {
+      btnInstall.classList.add('hidden');
+      btnInstall.classList.remove('flex');
+    }
+  });
+})();
+</script>
 </body>
 </html>

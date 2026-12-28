@@ -22,9 +22,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Anabul" />
-  <link rel="manifest" href="./manifest.json?v=8" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=8" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=8" />
+  <link rel="manifest" href="./manifest.json?v=9" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=9" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%2318281D%27/%3E%3Cellipse cx=%2714.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(-18 14.5 19)%27 fill=%27%2378AD85%27/%3E%3Cellipse cx=%2721.2%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(-6 21.2 13.5)%27 fill=%27%2378AD85%27/%3E%3Cellipse cx=%2728.8%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(6 28.8 13.5)%27 fill=%27%2378AD85%27/%3E%3Cellipse cx=%2735.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(18 35.5 19)%27 fill=%27%2378AD85%27/%3E%3Cpath d=%27M24 22C18.5 22 14.5 26.8 15 31.8C15.4 35.2 18.2 37 21 36.2C22.4 35.8 23.2 35.4 24 35.4C24.8 35.4 25.6 35.8 27 36.2C29.8 37 32.6 35.2 33 31.8C33.5 26.8 29.5 22 24 22Z%27 fill=%27%23ECF4EE%27/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -137,7 +137,7 @@
     .brand-paw-toe { fill: var(--logo-toe); }
 
     .nav-btn { position: relative; z-index: 1; transition: color 0.2s ease; }
-    .nav-btn.active { color: #FFFFFF; }
+    #mobileNav .nav-btn.active { color: #FFFFFF; }
             /* Minimalist Underline Tab Navigation (Desktop Header) */
     #desktopNav {
       position: relative;
@@ -154,16 +154,26 @@
     #desktopNav .nav-btn:hover {
       color: var(--text-primary);
     }
+    #desktopNav .nav-btn:focus {
+      outline: none;
+    }
+    #desktopNav .nav-btn:focus-visible {
+      outline: 2px solid #467856;
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
     #desktopNav .nav-btn.active {
-      color: #2D5A3C;
+      color: #1E4D2F !important;
+      font-weight: 700;
     }
     html.dark #desktopNav .nav-btn.active {
-      color: #8FC49A;
+      color: #8FC49A !important;
+      font-weight: 700;
     }
     #navPill {
       position: absolute;
       bottom: -1px;
-      height: 2.5px;
+      height: 3px;
       border-radius: 9999px;
       background: linear-gradient(90deg, #467856, #78AD85);
       transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -271,6 +281,57 @@
     html.dark .splash-bar-track { background: #252E24; }
     .splash-bar-fill { transform-origin: left center; animation: splashBarFill 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards; transform: scaleX(0); background: linear-gradient(90deg, #3F5C2D, #5A7D44, #769A5D); }
     html.dark .splash-bar-fill { background: linear-gradient(90deg, #5A7D44, #82A668, #C8DFB4); }
+
+    /* Interactive Clinical KPI & Chart Hover + Tooltip */
+    .cf-hover-row {
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    .cf-hover-row:hover {
+      background-color: rgba(70, 120, 86, 0.10);
+      transform: translateX(3px);
+    }
+    .cf-hover-row:hover .cf-bar-fill {
+      filter: brightness(1.10);
+    }
+    .podium-bar {
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease, transform 0.18s ease;
+    }
+    .podium-col:hover .podium-bar {
+      filter: brightness(1.12);
+      transform: scaleX(1.06);
+    }
+    .symptom-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .symptom-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(27, 46, 34, 0.08);
+    }
+    html.dark .symptom-card:hover {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    }
+    .anabul-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      min-width: 215px;
+      max-width: 265px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      line-height: 1.45;
+      background: rgba(236, 244, 238, 0.97);
+      color: #1B2E22;
+      border: 1px solid rgba(70, 120, 86, 0.34);
+      box-shadow: 0 12px 28px rgba(27, 46, 34, 0.16);
+      backdrop-filter: blur(10px);
+    }
+    html.dark .anabul-tooltip {
+      background: rgba(18, 25, 19, 0.97);
+      color: #EAF2EC;
+      border: 1px solid rgba(120, 173, 133, 0.36);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -419,6 +480,80 @@
           <button data-case="pioderma" class="scenario-pill whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border theme-border theme-subtle theme-text-sec">Infeksi Pioderma</button>
           <button id="btnClearSymptoms" type="button" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 transition">Reset Gejala</button>
         </div>
+      </div>
+
+      <!-- 3-Card Live Clinical KPI Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Card 1: Indikasi Terkuat + Ring Gauge -->
+        <div class="coffee-card p-4 sm:p-5 flex items-center justify-between gap-4">
+          <div class="min-w-0 space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#467856]/15 theme-accent-text border border-[#467856]/30">
+              <i data-lucide="activity" class="w-3 h-3"></i> Indikasi Terkuat
+            </span>
+            <div id="kpiTopName" class="text-sm sm:text-base font-extrabold theme-text truncate">-</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span id="kpiTopMatch" class="px-2 py-0.5 rounded-md theme-subtle font-mono font-bold theme-accent-text">0 / 0 Aturan</span>
+              <span id="kpiTopUrgency" class="theme-text-muted font-medium">Menunggu gejala</span>
+            </div>
+          </div>
+          <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-16 h-16 -rotate-90">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" class="opacity-15 theme-text"></circle>
+              <circle id="kpiRingArc" cx="32" cy="32" r="26" fill="none" stroke="#467856" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center leading-none">
+              <span id="kpiRingPct" class="text-xs font-extrabold theme-text font-mono">0%</span>
+              <span class="text-[8px] font-bold uppercase tracking-wider theme-text-muted mt-0.5">CF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Cakupan Gejala Aktif -->
+        <div class="coffee-card p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider theme-text-muted">Cakupan Gejala Aktif</div>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span id="kpiSymActive" class="text-2xl font-extrabold theme-text font-mono">0</span>
+                <span class="text-xs theme-text-muted font-semibold">/ 10 Gejala Dipilih</span>
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-xl theme-subtle border flex items-center justify-center shrink-0">
+              <i data-lucide="list-checks" class="w-4 h-4 theme-accent-text"></i>
+            </span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] theme-text-muted">
+              <span>Basis: <strong class="theme-text">5 Penyakit · 24 Aturan</strong></span>
+              <span id="kpiSymPct" class="font-mono font-bold theme-accent-text">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full theme-subtle overflow-hidden">
+              <div id="kpiSymBar" class="h-full rounded-full transition-all duration-500" style="width:0%; background: linear-gradient(90deg, #467856, #78AD85);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Mini Podium Top 3 Penyakit -->
+        <div class="coffee-card p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider theme-text-muted">Margin Keyakinan</div>
+            <div id="kpiMarginVal" class="text-2xl font-extrabold theme-text font-mono">+0.0%</div>
+            <div class="text-[11px] theme-text-muted">Selisih Rank #1 vs #2</div>
+          </div>
+          <div id="kpiMiniPodium" class="flex items-end gap-2 h-16 shrink-0 pt-2"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Live 5-Disease CF Comparison Bar Chart -->
+      <div class="coffee-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div>
+            <h3 class="text-sm font-bold theme-text">Grafik Perbandingan Tingkat Keyakinan (Certainty Factor)</h3>
+            <p class="text-[11px] theme-text-muted">Arahkan kursor ke batang penyakit untuk melihat detail CF, aturan cocok, dan tingkat urgensi.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider theme-subtle border theme-accent-text">Real-Time CF</span>
+        </div>
+        <div id="liveCfChartWrap" class="space-y-1.5"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
@@ -799,6 +934,9 @@
     </div>
   </div>
 
+  <!-- Interactive CF Tooltip -->
+  <div id="anabulTooltip" class="anabul-tooltip hidden"></div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
@@ -1012,7 +1150,7 @@
           return `<button type="button" data-sym="${sym.id}" data-lvl="${sev.level}" class="sev-btn whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${active ? 'bg-[#467856] text-white border-[#467856] shadow-xs' : 'theme-subtle theme-text-sec hover:border-[#467856]'}">${sev.level} · ${sev.label} (${sev.cf})</button>`;
         }).join('');
         return `
-          <div class="p-3.5 rounded-xl border transition ${checked ? 'border-[#467856] bg-[#467856]/5' : 'theme-border theme-tint'}">
+          <div class="symptom-card p-3.5 rounded-xl border ${checked ? 'border-[#467856] border-l-4 bg-[#467856]/8' : 'theme-border theme-tint'}">
             <label class="flex items-start gap-3 cursor-pointer">
               <input type="checkbox" data-sym-check="${sym.id}" class="mt-0.5 w-4 h-4 accent-[#467856] rounded cursor-pointer" ${checked ? 'checked' : ''} />
               <div class="min-w-0 flex-1">
@@ -1079,6 +1217,104 @@
       document.getElementById('heroDiagPct').textContent = `${pct.toFixed(1)}%`;
       document.getElementById('heroDiagMatch').textContent = hasResult ? `${top.matchedCount} / ${top.totalRules}` : '0 / 0';
       document.getElementById('heroDiagBar').style.width = `${Math.min(100, pct).toFixed(1)}%`;
+
+      // Live 3-Card Clinical KPI Strip + Mini Podium + Interactive CF Chart
+      const kpiTopName = document.getElementById('kpiTopName');
+      if (kpiTopName) {
+        kpiTopName.textContent = hasResult ? `${top.id} · ${top.name}` : 'Pilih gejala terlebih dahulu';
+        document.getElementById('kpiTopMatch').textContent = hasResult ? `${top.matchedCount} / ${top.totalRules} Aturan` : '0 / 0 Aturan';
+        document.getElementById('kpiTopUrgency').textContent = pct >= 80 ? 'Keyakinan Sangat Kuat' : (pct >= 60 ? 'Keyakinan Kuat' : (pct > 0 ? 'Indikasi Awal' : 'Menunggu gejala'));
+        document.getElementById('kpiRingPct').textContent = `${Math.round(pct)}%`;
+        const circ = 163.36;
+        document.getElementById('kpiRingArc').style.strokeDashoffset = (circ - (circ * Math.min(100, pct) / 100)).toFixed(2);
+
+        const symCnt = inf.userFacts.length;
+        const symPct = Math.round((symCnt / SYMPTOMS.length) * 100);
+        document.getElementById('kpiSymActive').textContent = symCnt;
+        document.getElementById('kpiSymPct').textContent = `${symPct}%`;
+        document.getElementById('kpiSymBar').style.width = `${symPct}%`;
+
+        const margin = (hasResult && second) ? (top.pct - second.pct) : (hasResult ? top.pct : 0);
+        document.getElementById('kpiMarginVal').textContent = `+${margin.toFixed(1)}%`;
+
+        // Mini Podium Top 3 (#2, #1, #3 order for classic podium look)
+        const top3 = [inf.ranked[1], inf.ranked[0], inf.ranked[2]].filter(Boolean);
+        const podiumEl = document.getElementById('kpiMiniPodium');
+        podiumEl.innerHTML = top3.map((d, idx) => {
+          const isFirst = idx === 1;
+          const h = Math.max(16, Math.round((d.pct / 100) * 44));
+          const bg = isFirst ? 'background: linear-gradient(180deg, #5F9670 0%, #3E6B4C 100%);' : 'background: rgba(120, 150, 130, 0.42);';
+          const tip = `<div style="font-weight:700;margin-bottom:3px;">${d.id} · ${escapeHtml(d.name)}</div><div>CF Akhir: <strong style="font-family:monospace;">${d.pct.toFixed(2)}%</strong></div><div>Aturan Cocok: <strong>${d.matchedCount}/${d.totalRules}</strong></div>`.replace(/"/g, '&quot;');
+          return `
+            <div class="podium-col flex flex-col items-center justify-end h-full cursor-pointer" data-tip-html="${tip}">
+              <div class="podium-bar w-7 rounded-t-md" style="height:${h}px; ${bg}"></div>
+              <span class="text-[10px] font-mono font-bold mt-1 ${isFirst ? 'theme-accent-text' : 'theme-text-muted'}">${d.id}</span>
+            </div>`;
+        }).join('');
+
+        // Interactive 5-Disease CF Bar Chart
+        const cfChartWrap = document.getElementById('liveCfChartWrap');
+        if (cfChartWrap) {
+          cfChartWrap.innerHTML = inf.ranked.map((d, idx) => {
+            const isWin = idx === 0 && d.cfFinal > 0;
+            const w = d.pct > 0 ? Math.max(3, Math.min(100, d.pct)) : 0;
+            const barStyle = isWin
+              ? 'background: linear-gradient(90deg, #3E6B4C 0%, #5F9670 60%, #8FC49A 100%);'
+              : 'background: rgba(95, 138, 108, 0.55);';
+            const tip = `
+              <div style="font-weight:700;margin-bottom:4px;">#${idx + 1} · ${d.id} ${escapeHtml(d.name)}</div>
+              <div style="display:flex;justify-content:space-between;gap:12px;"><span>Certainty Factor</span><strong style="font-family:monospace;color:#467856;">${d.pct.toFixed(2)}% (${d.cfFinal.toFixed(4)})</strong></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;"><span>Aturan Cocok</span><strong>${d.matchedCount} / ${d.totalRules} gejala</strong></div>
+              <div style="margin-top:4px;padding-top:4px;border-top:1px solid rgba(70,120,86,0.22);font-size:10px;">Urgensi: <strong>${escapeHtml(d.urgency || 'Observasi')}</strong></div>
+            `.replace(/"/g, '&quot;');
+            return `
+              <div class="cf-hover-row cursor-pointer px-2.5 py-2 -mx-2.5 rounded-xl" data-tip-html="${tip}">
+                <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-md text-[10px] font-bold font-mono shrink-0 ${isWin ? 'bg-[#467856]/20 theme-accent-text border border-[#467856]/35' : 'theme-subtle theme-text-muted'}">#${idx + 1}</span>
+                    <span class="font-semibold theme-text truncate">${d.id} · ${escapeHtml(d.name)}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="hidden sm:inline text-[10px] theme-text-muted font-mono">${d.matchedCount}/${d.totalRules} aturan</span>
+                    <span class="font-mono font-bold text-xs ${isWin ? 'theme-accent-text' : 'theme-text-sec'}">${d.pct.toFixed(1)}%</span>
+                  </div>
+                </div>
+                <div class="w-full h-3 rounded-full theme-subtle overflow-hidden">
+                  <div class="cf-bar-fill h-full rounded-full transition-all duration-500 ease-out" style="width:${w.toFixed(1)}%; ${barStyle}"></div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        // Bind floating tooltip for podium + CF chart
+        const tipEl = document.getElementById('anabulTooltip');
+        if (tipEl) {
+          const moveTip = (e) => {
+            const pad = 14;
+            const tw = tipEl.offsetWidth || 225;
+            const th = tipEl.offsetHeight || 100;
+            let x = e.clientX + pad;
+            let y = e.clientY - th / 2;
+            if (x + tw > window.innerWidth - 10) x = e.clientX - tw - pad;
+            if (y < 10) y = 10;
+            if (y + th > window.innerHeight - 10) y = window.innerHeight - th - 10;
+            tipEl.style.left = x + 'px';
+            tipEl.style.top = y + 'px';
+          };
+          [podiumEl, cfChartWrap].forEach(box => {
+            if (!box) return;
+            box.querySelectorAll('[data-tip-html]').forEach(el => {
+              el.addEventListener('mouseenter', (e) => {
+                tipEl.innerHTML = el.getAttribute('data-tip-html');
+                tipEl.classList.remove('hidden');
+                moveTip(e);
+              });
+              el.addEventListener('mousemove', moveTip);
+              el.addEventListener('mouseleave', () => tipEl.classList.add('hidden'));
+            });
+          });
+        }
+      }
 
       document.getElementById('bentoDiagName').textContent = hasResult ? top.name : 'Belum Ada Diagnosa';
       document.getElementById('bentoDiagCode').textContent = hasResult ? top.id : '-';

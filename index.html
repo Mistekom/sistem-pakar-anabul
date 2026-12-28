@@ -22,9 +22,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Anabul" />
-  <link rel="manifest" href="./manifest.json?v=11" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=11" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=11" />
+  <link rel="manifest" href="./manifest.json?v=12" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=12" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=12" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%2318281D%27/%3E%3Cellipse cx=%2714.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(-18 14.5 19)%27 fill=%27%2378AD85%27/%3E%3Cellipse cx=%2721.2%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(-6 21.2 13.5)%27 fill=%27%2378AD85%27/%3E%3Cellipse cx=%2728.8%27 cy=%2713.5%27 rx=%273.2%27 ry=%274.5%27 transform=%27rotate(6 28.8 13.5)%27 fill=%27%2378AD85%27/%3E%3Cellipse cx=%2735.5%27 cy=%2719%27 rx=%273.3%27 ry=%274.3%27 transform=%27rotate(18 35.5 19)%27 fill=%27%2378AD85%27/%3E%3Cpath d=%27M24 22C18.5 22 14.5 26.8 15 31.8C15.4 35.2 18.2 37 21 36.2C22.4 35.8 23.2 35.4 24 35.4C24.8 35.4 25.6 35.8 27 36.2C29.8 37 32.6 35.2 33 31.8C33.5 26.8 29.5 22 24 22Z%27 fill=%27%23ECF4EE%27/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -1773,6 +1773,93 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
   });
 }
+</script>
+
+  <!-- Floating PWA Install Notification Banner -->
+  <div id="pwaInstallBanner" class="hidden print:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] w-[calc(100%-1.5rem)] max-w-md rounded-2xl p-3.5 transition-all duration-300 opacity-0 translate-y-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); box-shadow: 0 18px 42px rgba(0,0,0,0.28);" role="dialog" aria-live="polite" aria-label="Instal Aplikasi">
+    <div class="flex items-center gap-3">
+      <img src="./icon-192.png?v=12" alt="Pasang Anabul di Perangkat" class="w-11 h-11 rounded-xl shrink-0 object-cover border" style="border-color: var(--border-color);" />
+      <div class="min-w-0 flex-1">
+        <div class="text-sm font-bold leading-tight truncate" style="color: var(--text-primary);">Pasang Anabul di Perangkat</div>
+        <div id="pwaInstallSub" class="text-xs leading-snug mt-0.5" style="color: var(--text-muted);">Akses cepat dari layar utama & bisa dipakai offline.</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnPwaInstallNow" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white transition-transform active:scale-95 cursor-pointer" style="background: #2F5A41;" onmouseover="this.style.background='#244733'" onmouseout="this.style.background='#2F5A41'">Instal</button>
+        <button id="btnPwaInstallClose" type="button" class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer" style="color: var(--text-muted); background: var(--bg-subtle);" aria-label="Tutup">&times;</button>
+      </div>
+    </div>
+  </div>
+<script>
+(function() {
+  const DISMISS_KEY = 'pwa_install_dismissed_anabul';
+  const banner = document.getElementById('pwaInstallBanner');
+  const btnInstall = document.getElementById('btnPwaInstallNow');
+  const btnClose = document.getElementById('btnPwaInstallClose');
+  const subEl = document.getElementById('pwaInstallSub');
+  if (!banner || !btnInstall || !btnClose) return;
+
+  const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (isStandalone) return;
+
+  let deferredPrompt = null;
+  let showTimer = null;
+  const loadTime = Date.now();
+
+  function showBanner() {
+    if (sessionStorage.getItem(DISMISS_KEY) === '1') return;
+    banner.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+    });
+  }
+
+  function hideBanner(remember) {
+    if (remember) sessionStorage.setItem(DISMISS_KEY, '1');
+    banner.classList.add('opacity-0', 'translate-y-4');
+    banner.classList.remove('opacity-100', 'translate-y-0');
+    setTimeout(() => banner.classList.add('hidden'), 280);
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    const elapsed = Date.now() - loadTime;
+    const delay = Math.max(0, 2300 - elapsed);
+    clearTimeout(showTimer);
+    showTimer = setTimeout(showBanner, delay);
+  });
+
+  btnInstall.addEventListener('click', async function() {
+    if (!deferredPrompt) {
+      hideBanner(true);
+      return;
+    }
+    deferredPrompt.prompt();
+    try {
+      await deferredPrompt.userChoice;
+    } catch (err) {}
+    deferredPrompt = null;
+    hideBanner(true);
+  });
+
+  btnClose.addEventListener('click', function() {
+    hideBanner(true);
+  });
+
+  window.addEventListener('appinstalled', function() {
+    deferredPrompt = null;
+    hideBanner(true);
+  });
+
+  // iOS Safari hint (does not fire beforeinstallprompt)
+  const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.MSStream;
+  if (isIos && !isStandalone) {
+    if (subEl) subEl.textContent = 'Ketuk Bagikan lalu "Tambahkan ke Layar Utama"';
+    btnInstall.textContent = 'Oke';
+    showTimer = setTimeout(showBanner, 2500);
+  }
+})();
 </script>
 </body>
 </html>
